@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rockin' Instruments - Unleash Your Sound</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Dynamic Themes -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Russo+One&family=Outfit:wght@400;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-rock min-h-screen">
+
+  <header class="sticky top-0 z-50 bg-theme-card backdrop-blur-md bg-opacity-90 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-red-600 flex items-center justify-center text-white font-extrabold shadow-lg shadow-red-600/30 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-guitar text-xl"></i>
+        </div>
+        <div>
+          <span class="text-lg font-bold font-heading block tracking-tight">Rockin' Instruments</span>
+          <span class="text-[10px] tracking-wider text-theme-muted uppercase block">Est. 2026</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="#home" class="hover:text-red-500 font-medium transition-colors">Home</a>
+        <a href="#suggestions" class="hover:text-red-500 font-medium transition-colors">Suggestions</a>
+        <a href="#news" class="hover:text-red-500 font-medium transition-colors">News</a>
+        <a href="#stores" class="hover:text-red-500 font-medium transition-colors">Stores</a>
+        <a href="#shows" class="hover:text-red-500 font-medium transition-colors">Shows</a>
+        <a href="#performers" class="hover:text-red-500 font-medium transition-colors">Performers</a>
+      </nav>
+
+      <!-- Theme Controls -->
+      <div class="flex items-center gap-2 bg-black/20 dark:bg-white/5 p-1 rounded-full border border-theme">
+        <button onclick="setTheme('rock')" id="btn-theme-rock" class="px-3 py-1.5 rounded-full text-xs font-bold uppercase transition-all duration-300 bg-red-600 text-white shadow-sm">
+          <i class="fa-solid fa-fire mr-1"></i> Rock
+        </button>
+        <button onclick="setTheme('pop')" id="btn-theme-pop" class="px-3 py-1.5 rounded-full text-xs font-bold uppercase transition-all duration-300 text-theme-muted hover:text-theme-main">
+          <i class="fa-solid fa-star mr-1"></i> Pop
+        </button>
+        <button onclick="setTheme('jazz')" id="btn-theme-jazz" class="px-3 py-1.5 rounded-full text-xs font-bold uppercase transition-all duration-300 text-theme-muted hover:text-theme-main">
+          <i class="fa-solid fa-whiskey-glass mr-1"></i> Jazz
+        </button>
+        <button onclick="setTheme('classical')" id="btn-theme-classical" class="px-3 py-1.5 rounded-full text-xs font-bold uppercase transition-all duration-300 text-theme-muted hover:text-theme-main">
+          <i class="fa-solid fa-scroll mr-1"></i> Classical
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+    
+    <!-- Hero Section (Section 1) -->
+    <section id="home" class="min-h-[70vh] flex flex-col justify-center relative py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Details -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 text-red-500 text-xs font-bold uppercase tracking-wider">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+            </span>
+            Infinite Sonic Varieties
+          </div>
+          
+          <h1 id="hero-headline" class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+            Unleash Your <span class="text-red-500 block lg:inline">True Sound</span>
+          </h1>
+          
+          <p id="hero-subheadline" class="text-lg sm:text-xl text-theme-muted max-w-2xl mx-auto lg:mx-0">
+            Welcoming all levels of players. Explore curated masterpiece instruments crafted for your personal creative expression and aesthetic mood.
+          </p>
+          
+          <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-4">
+            <a href="#suggestions" class="px-8 py-4 rounded-xl font-bold btn-theme-primary text-center w-full sm:w-auto shadow-lg shadow-red-500/20 flex items-center justify-center gap-2">
+              Explore Instruments <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <button onclick="playIntroChord()" class="px-8 py-4 rounded-xl font-bold bg-theme-card hover:bg-neutral-800 border border-theme text-center w-full sm:w-auto transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-volume-high text-theme-accent"></i> Demo Atmosphere
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Hero Graphics Container (Reactive Vector Artwork) -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-red-500/20 to-yellow-500/20 blur-3xl opacity-30 rounded-full pulse-layer"></div>
+          <div class="w-full max-w-[420px] aspect-square relative bg-theme-card border-theme rounded-2xl p-6 shadow-2xl flex flex-col items-center justify-center overflow-hidden">
+            
+            <!-- Graphic Dynamic Atmosphere Frame -->
+            <img id="hero-graphic-img" src="https://t3.ftcdn.net/jpg/02/02/75/46/360_F_202754645_6EJlgLhzSWDain9hHqioSHQ0GAOru91q.jpg" alt="Rock Concert Stage" class="w-full h-full object-cover absolute inset-0">
+            
+            <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center justify-between text-white">
+              <div>
+                <span class="text-xs uppercase text-yellow-400 font-bold block" id="hero-graphic-tag">Active Mood</span>
+                <span class="text-sm font-semibold font-heading" id="hero-graphic-name">Rock Stage</span>
+              </div>
+              <i class="fa-solid fa-music text-lg animate-bounce"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Arrow down scroll anchor -->
+      <div class="flex justify-center pt-16">
+        <a href="#suggestions" class="animate-bounce flex flex-col items-center gap-2 text-theme-muted hover:text-theme-main transition-colors text-xs font-semibold uppercase tracking-widest">
+          <span>Explore Downward Flow</span>
+          <i class="fa-solid fa-chevron-down text-lg"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: Suggestions (Recommendations) -->
+    <section id="suggestions" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-theme pb-6">
+        <div>
+          <span class="text-xs text-theme-accent font-bold uppercase tracking-widest">Expert Picks</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Our Curated Recommendations</h2>
+        </div>
+        <p class="text-theme-muted max-w-md">
+          A collection of finest instruments recommended and selected by world-renowned instructors and performers.
+        </p>
+      </div>
+
+      <!-- Instrument Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Electric Guitar Card -->
+        <div class="bg-theme-card rounded-2xl overflow-hidden shadow-lg border border-theme flex flex-col justify-between group hover:border-red-500/50 transition-all duration-300">
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="relative bg-neutral-900/50 rounded-xl aspect-[4/3] flex items-center justify-center p-4 mb-4 border border-theme overflow-hidden">
+                <img src="electric_guitar.png" alt="Electric Guitar" class="w-24 h-auto object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(239,68,68,0.3)]">
+                <div class="absolute top-2 right-2 px-2 py-1 rounded bg-red-500 text-[10px] font-bold text-white uppercase">Rock</div>
+              </div>
+              <h3 class="text-lg font-bold">Electric Guitar</h3>
+              <p class="text-sm text-theme-muted mt-1">Superstrat with active pickups and ultra-thin neck profile.</p>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-theme">
+              <span class="inline-block px-2.5 py-1 rounded bg-amber-500/10 text-amber-500 text-xs font-semibold mb-3">Best for Beginners</span>
+              <div class="flex items-center justify-between">
+                <button onclick="playInstrumentDemo('guitar')" class="flex items-center gap-2 text-xs font-bold text-red-500 hover:text-red-400 transition-colors">
+                  <i class="fa-solid fa-circle-play text-lg"></i> Sound Demo
+                </button>
+                <button onclick="openDetailsModal('guitar')" class="px-3.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold rounded-lg transition-all border border-theme">
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keyboard Card -->
+        <div class="bg-theme-card rounded-2xl overflow-hidden shadow-lg border border-theme flex flex-col justify-between group hover:border-red-500/50 transition-all duration-300">
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="relative bg-neutral-900/50 rounded-xl aspect-[4/3] flex items-center justify-center p-4 mb-4 border border-theme overflow-hidden">
+                <img src="pop_synthesizer.png" alt="Pop Synthesizer" class="w-28 h-auto object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(234,179,8,0.3)]">
+                <div class="absolute top-2 right-2 px-2 py-1 rounded bg-yellow-500 text-[10px] font-bold text-black uppercase">Pop</div>
+              </div>
+              <h3 class="text-lg font-bold">Pop Synthesizer</h3>
+              <p class="text-sm text-theme-muted mt-1">61-key modern dynamic workstation with intuitive controls.</p>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-theme">
+              <span class="inline-block px-2.5 py-1 rounded bg-amber-500/10 text-amber-500 text-xs font-semibold mb-3">Best for Beginners</span>
+              <div class="flex items-center justify-between">
+                <button onclick="playInstrumentDemo('keyboard')" class="flex items-center gap-2 text-xs font-bold text-red-500 hover:text-red-400 transition-colors">
+                  <i class="fa-solid fa-circle-play text-lg"></i> Sound Demo
+                </button>
+                <button onclick="openDetailsModal('keyboard')" class="px-3.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold rounded-lg transition-all border border-theme">
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drum Set Card -->
+        <div class="bg-theme-card rounded-2xl overflow-hidden shadow-lg border border-theme flex flex-col justify-between group hover:border-red-500/50 transition-all duration-300">
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="relative bg-neutral-900/50 rounded-xl aspect-[4/3] flex items-center justify-center p-4 mb-4 border border-theme overflow-hidden">
+                <img src="acoustic_drum_kit.png" alt="Acoustic Drum Kit" class="w-28 h-auto object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(234,88,12,0.3)]">
+                <div class="absolute top-2 right-2 px-2 py-1 rounded bg-orange-600 text-[10px] font-bold text-white uppercase">Jazz</div>
+              </div>
+              <h3 class="text-lg font-bold">Acoustic Drum Kit</h3>
+              <p class="text-sm text-theme-muted mt-1">Birch shell pack with vintage warm finish & hardware.</p>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-theme">
+              <span class="inline-block px-2.5 py-1 rounded bg-amber-500/10 text-amber-500 text-xs font-semibold mb-3">Best for Beginners</span>
+              <div class="flex items-center justify-between">
+                <button onclick="playInstrumentDemo('drum')" class="flex items-center gap-2 text-xs font-bold text-red-500 hover:text-red-400 transition-colors">
+                  <i class="fa-solid fa-circle-play text-lg"></i> Sound Demo
+                </button>
+                <button onclick="openDetailsModal('drum')" class="px-3.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold rounded-lg transition-all border border-theme">
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saxophone Card -->
+        <div class="bg-theme-card rounded-2xl overflow-hidden shadow-lg border border-theme flex flex-col justify-between group hover:border-red-500/50 transition-all duration-300">
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="relative bg-neutral-900/50 rounded-xl aspect-[4/3] flex items-center justify-center p-4 mb-4 border border-theme overflow-hidden">
+                <img src="gold_saxophone.jpg" alt="Gold Alto Saxophone" class="w-24 h-auto object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(180,83,9,0.3)]">
+                <div class="absolute top-2 right-2 px-2 py-1 rounded bg-amber-700 text-[10px] font-bold text-white uppercase">Classical</div>
+              </div>
+              <h3 class="text-lg font-bold">Gold Alto Saxophone</h3>
+              <p class="text-sm text-theme-muted mt-1">Lacquered brass body with precision leather pads & springs.</p>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-theme">
+              <span class="inline-block px-2.5 py-1 rounded bg-red-500/10 text-red-500 text-xs font-semibold mb-3">Best for Advanced</span>
+              <div class="flex items-center justify-between">
+                <button onclick="playInstrumentDemo('sax')" class="flex items-center gap-2 text-xs font-bold text-red-500 hover:text-red-400 transition-colors">
+                  <i class="fa-solid fa-circle-play text-lg"></i> Sound Demo
+                </button>
+                <button onclick="openDetailsModal('sax')" class="px-3.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold rounded-lg transition-all border border-theme">
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 3 & 4: News, Tutorials & Map Layout Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: News & Tutorials (Section 3) -->
+      <section id="news" class="lg:col-span-6 space-y-8 scroll-mt-24">
+        <div>
+          <span class="text-xs text-theme-accent font-bold uppercase tracking-widest">Global Updates</span>
+          <h2 class="text-3xl font-extrabold tracking-tight">News & Music Info</h2>
+        </div>
+
+        <!-- Featured Syntha-Lord Showcase -->
+        <div class="bg-theme-card rounded-2xl p-6 border border-theme flex flex-col md:flex-row gap-6 items-center hover:border-red-500/30 transition-all duration-300">
+          <div class="w-full md:w-2/5 aspect-[4/3] bg-neutral-900/50 rounded-xl border border-theme flex flex-col items-center justify-center p-4 relative overflow-hidden">
+            <img src="synthalord_hybrid.png" alt="Syntha-Lord Hybrid Instrument" class="w-full h-full object-cover absolute inset-0 rounded-xl">
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[10px] font-bold uppercase">Hot Release</span>
+          </div>
+          <div class="flex-1 space-y-3">
+            <h3 class="text-xl font-bold">The Syntha-Lord Hybrid</h3>
+            <p class="text-sm text-theme-muted">
+              Experience the revolutionary hybrid wind synthesizer-guitar. Fully customizable active sound modulation engine integrated for experimental creators.
+            </p>
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-0.5 rounded bg-red-500/10 text-red-500 text-xs font-semibold">Best for Advanced</span>
+              <button onclick="playInstrumentDemo('synthalord')" class="text-xs font-bold text-red-500 hover:underline flex items-center gap-1">
+                <i class="fa-solid fa-play"></i> Hear Demo Arpeggio
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Video Tutorial Player -->
+        <div class="bg-theme-card rounded-2xl overflow-hidden border border-theme shadow-lg">
+          <div class="p-4 border-b border-theme bg-neutral-900/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-play text-red-500"></i>
+              <span class="text-xs font-bold uppercase tracking-wider">Interactive Video Tutorial</span>
+            </div>
+            <span class="text-xs text-theme-muted">Featured Lessons</span>
+          </div>
+          
+          <!-- Mock Video Screen / Plays interactive synth piano on click -->
+          <div id="video-mock-container" class="relative aspect-video bg-neutral-950 flex flex-col items-center justify-center text-center p-6 border-b border-theme group cursor-pointer transition-all">
+            <!-- Background Image Frame Placeholder -->
+            <div id="video-thumbnail" class="absolute inset-0 bg-neutral-900 flex flex-col items-center justify-center p-4 text-center transition-all duration-500">
+              <div class="absolute inset-0 bg-black/60 z-10"></div>
+              
+              <!-- Draw Keyboard Pattern inside background -->
+              <div class="absolute bottom-0 inset-x-0 h-1/2 flex opacity-15">
+                <div class="flex-1 bg-white border border-black/40"></div>
+                <div class="flex-1 bg-white border border-black/40"></div>
+                <div class="flex-1 bg-white border border-black/40"></div>
+                <div class="flex-1 bg-white border border-black/40"></div>
+                <div class="flex-1 bg-white border border-black/40"></div>
+                <div class="flex-1 bg-white border border-black/40"></div>
+                <div class="flex-1 bg-white border border-black/40"></div>
+              </div>
+
+              <div class="z-20 space-y-3">
+                <div class="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center text-white text-2xl shadow-xl shadow-red-600/40 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-play ml-1"></i>
+                </div>
+                <h4 class="text-lg font-bold text-white font-heading">Mastering the Keys: Intermediate Piano Chords</h4>
+                <p class="text-xs text-gray-300">By John Q. Pianist • 15:24 mins</p>
+              </div>
+            </div>
+
+            <!-- Playable Interactive Mini-Keys Surface (Revealed upon clicking video) -->
+            <div id="interactive-synth-player" class="hidden w-full h-full flex-col justify-between absolute inset-0 bg-neutral-900 p-4 z-30 animate-fade-in">
+              <div class="flex justify-between items-center pb-2 border-b border-neutral-800">
+                <div class="text-left">
+                  <span class="text-[10px] text-amber-500 uppercase font-bold block">Live Synthesis Lesson</span>
+                  <span class="text-xs text-white font-semibold">Click white keys below to hear piano triads:</span>
+                </div>
+                <button onclick="resetVideoPlayer(event)" class="text-xs px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white rounded font-bold transition-all">
+                  <i class="fa-solid fa-rotate-left mr-1"></i> Stop Lesson
+                </button>
+              </div>
+              <!-- Piano Keys Layout -->
+              <div class="flex-1 flex gap-1 pt-4 relative">
+                <!-- White keys playing simulated physical sound -->
+                <button onclick="playPianoTriad('C4')" class="flex-1 bg-white hover:bg-amber-100 rounded-b-md shadow-md text-slate-800 text-[10px] font-bold flex flex-col justify-end items-center pb-2 transition-colors">
+                  C <span class="text-[8px] text-slate-400">Major</span>
+                </button>
+                <button onclick="playPianoTriad('D4')" class="flex-1 bg-white hover:bg-amber-100 rounded-b-md shadow-md text-slate-800 text-[10px] font-bold flex flex-col justify-end items-center pb-2 transition-colors">
+                  Dm <span class="text-[8px] text-slate-400">Minor</span>
+                </button>
+                <button onclick="playPianoTriad('E4')" class="flex-1 bg-white hover:bg-amber-100 rounded-b-md shadow-md text-slate-800 text-[10px] font-bold flex flex-col justify-end items-center pb-2 transition-colors">
+                  Em <span class="text-[8px] text-slate-400">Minor</span>
+                </button>
+                <button onclick="playPianoTriad('F4')" class="flex-1 bg-white hover:bg-amber-100 rounded-b-md shadow-md text-slate-800 text-[10px] font-bold flex flex-col justify-end items-center pb-2 transition-colors">
+                  F <span class="text-[8px] text-slate-400">Major</span>
+                </button>
+                <button onclick="playPianoTriad('G4')" class="flex-1 bg-white hover:bg-amber-100 rounded-b-md shadow-md text-slate-800 text-[10px] font-bold flex flex-col justify-end items-center pb-2 transition-colors">
+                  G <span class="text-[8px] text-slate-400">Major</span>
+                </button>
+                <button onclick="playPianoTriad('A4')" class="flex-1 bg-white hover:bg-amber-100 rounded-b-md shadow-md text-slate-800 text-[10px] font-bold flex flex-col justify-end items-center pb-2 transition-colors">
+                  Am <span class="text-[8px] text-slate-400">Minor</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="p-4 bg-theme-card flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+            <div>
+              <h4 class="text-sm font-bold">Featured Video: Intermediate Piano Chords</h4>
+              <p class="text-xs text-theme-muted">Learn essential rock and jazz harmony voicings in 15 mins.</p>
+            </div>
+            <button onclick="activateVideoMock()" class="text-xs px-3 py-1.5 btn-theme-primary rounded-lg font-bold">
+              Start Interactive Lesson
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Stores & Locations Map (Section 4) -->
+      <section id="stores" class="lg:col-span-6 space-y-8 scroll-mt-24">
+        <div>
+          <span class="text-xs text-theme-accent font-bold uppercase tracking-widest">In-Store Services</span>
+          <h2 class="text-3xl font-extrabold tracking-tight">Our Stores & Locations</h2>
+        </div>
+
+        <!-- Custom Service & Store hours Details Panel -->
+        <div class="bg-theme-card rounded-2xl p-6 border border-theme space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500">
+              <i class="fa-solid fa-clock text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-bold">Opening Hours & Custom Retail Services</h3>
+              <p class="text-xs text-theme-muted">All physical branches support specialized repair & custom tuning clinics.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 text-xs pt-2">
+            <div class="p-3 rounded-xl bg-black/10 border border-theme">
+              <span class="font-semibold block text-theme-accent">Store Hours</span>
+              <span class="block text-theme-muted mt-1">Mon - Fri: 9:00 AM - 9:00 PM</span>
+              <span class="block text-theme-muted">Sat - Sun: 10:00 AM - 8:00 PM</span>
+            </div>
+            <div class="p-3 rounded-xl bg-black/10 border border-theme">
+              <span class="font-semibold block text-theme-accent">Custom Instrument Setup</span>
+              <p class="text-theme-muted mt-1">Custom guitar stringing, brass polishing, synth patch mapping standard with purchase.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Vector Map Surface (Fully Custom Dynamic SVG Map) -->
+        <div class="bg-theme-card rounded-2xl border border-theme overflow-hidden shadow-lg">
+          <div class="p-4 border-b border-theme bg-neutral-900/10 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider"><i class="fa-solid fa-map-location-dot text-red-500 mr-1"></i> Interactive Neighborhood Map</span>
+            <span class="text-xs text-theme-muted">Click locations to show branch details</span>
+          </div>
+
+          <div class="relative bg-neutral-900 aspect-video flex items-center justify-center p-2">
+            <!-- Custom map SVG -->
+            <svg viewBox="0 0 400 220" class="w-full h-full text-slate-400 select-none">
+              <!-- Custom Streets Lines -->
+              <path d="M20,60 L380,60 M20,120 L380,120 M20,180 L380,180" stroke="rgba(255,255,255,0.06)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M100,20 L100,200 M240,20 L240,200 M340,20 L340,200" stroke="rgba(255,255,255,0.06)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M20,60 L100,120 L240,60 L340,180" stroke="rgba(239, 68, 68, 0.15)" stroke-width="3" fill="none" stroke-linecap="round"/>
+              
+              <!-- Map pins for the 8 locations requested -->
+              <!-- 1. Rockin' Instruments (Main Store) -->
+              <g onclick="selectMapPin('Main Store', 'Rockin\' Instruments (Main Store)', '123 Olympus Street, Main Plaza', 'Custom Luthier & Pro Setup Center')" class="cursor-pointer group">
+                <circle cx="100" cy="60" r="10" class="fill-red-500/30 group-hover:fill-red-500/50 transition-colors animate-pulse"/>
+                <circle cx="100" cy="60" r="4" class="fill-red-500"/>
+              </g>
+
+              <!-- 2. Strings & Things (Music Shop) -->
+              <g onclick="selectMapPin('Strings & Things', 'Strings & Things (Music Shop)', '88 fretway Boulevard', 'Guitar and Orchestral String Tuning Studio')" class="cursor-pointer group">
+                <circle cx="240" cy="60" r="10" class="fill-blue-500/30 group-hover:fill-blue-500/50 transition-colors"/>
+                <circle cx="240" cy="60" r="4" class="fill-blue-500"/>
+              </g>
+
+              <!-- 3. Harmony Music School -->
+              <g onclick="selectMapPin('Harmony School', 'Harmony Music School', '44 Symphony Avenue', 'Live Keyboard & Vocal Training Programs')" class="cursor-pointer group">
+                <circle cx="100" cy="120" r="10" class="fill-amber-500/30 group-hover:fill-amber-500/50 transition-colors"/>
+                <circle cx="100" cy="120" r="4" class="fill-amber-500"/>
+              </g>
+
+              <!-- 4. Brass & Wind Center -->
+              <g onclick="selectMapPin('Brass Center', 'Brass & Wind Center', '102 Reed Boulevard', 'Classic Saxophone, Trumpet, Flute Specialists')" class="cursor-pointer group">
+                <circle cx="100" cy="180" r="10" class="fill-teal-500/30 group-hover:fill-teal-500/50 transition-colors"/>
+                <circle cx="100" cy="180" r="4" class="fill-teal-500"/>
+              </g>
+
+              <!-- 5. Downtown Beats (Record Store) -->
+              <g onclick="selectMapPin('Downtown Beats', 'Downtown Beats (Record Store)', '77 Vinyl Street', 'Vintage Synthesizer sales & Rare Records Collection')" class="cursor-pointer group">
+                <circle cx="240" cy="120" r="10" class="fill-purple-500/30 group-hover:fill-purple-500/50 transition-colors"/>
+                <circle cx="240" cy="120" r="4" class="fill-purple-500"/>
+              </g>
+
+              <!-- 6. Melody Maker's Guild (School) -->
+              <g onclick="selectMapPin('Melody Guild', 'Melody Maker\'s Guild (School)', '12 Chord Way', 'Comprehensive Beginner Instrument Workshops')" class="cursor-pointer group">
+                <circle cx="240" cy="180" r="10" class="fill-indigo-500/30 group-hover:fill-indigo-500/50 transition-colors"/>
+                <circle cx="240" cy="180" r="4" class="fill-indigo-500"/>
+              </g>
+
+              <!-- 7. Guitar Garage -->
+              <g onclick="selectMapPin('Guitar Garage', 'Guitar Garage', '5 Fretboard Lane', 'Vintage Amp restoration & custom pickup winding')" class="cursor-pointer group">
+                <circle cx="340" cy="120" r="10" class="fill-rose-500/30 group-hover:fill-rose-500/50 transition-colors"/>
+                <circle cx="340" cy="120" r="4" class="fill-rose-500"/>
+              </g>
+
+              <!-- 8. The Drummer's Den -->
+              <g onclick="selectMapPin('Drummers Den', 'The Drummer\'s Den', '9 Beat Street', 'Acoustic kits, cymbals, percussion clinics')" class="cursor-pointer group">
+                <circle cx="340" cy="180" r="10" class="fill-emerald-500/30 group-hover:fill-emerald-500/50 transition-colors"/>
+                <circle cx="340" cy="180" r="4" class="fill-emerald-500"/>
+              </g>
+
+              <!-- Location Label Pins text markers -->
+              <text x="100" y="45" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">Main Store</text>
+              <text x="240" y="45" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">Strings & Things</text>
+              <text x="75" y="105" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">Harmony School</text>
+              <text x="75" y="165" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">Brass Center</text>
+              <text x="280" y="110" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">Downtown Beats</text>
+              <text x="270" y="170" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">Melody Guild</text>
+              <text x="345" y="105" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">Guitar Garage</text>
+              <text x="345" y="165" font-size="7" fill="#fff" font-weight="bold" text-anchor="middle">Drummer's Den</text>
+            </svg>
+          </div>
+
+          <!-- Active Store Detail HUD panel -->
+          <div id="map-hud-detail" class="p-4 bg-neutral-900 border-t border-theme flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all duration-300">
+            <div>
+              <span class="text-[10px] text-red-500 uppercase font-extrabold block">Selected Store Branch Location</span>
+              <h4 id="hud-store-name" class="text-sm font-bold text-white">Rockin' Instruments (Main Store)</h4>
+              <p id="hud-store-address" class="text-xs text-theme-muted mt-0.5">123 Olympus Street, Main Plaza</p>
+            </div>
+            <div class="px-3 py-2 rounded bg-neutral-800 text-xs border border-white/5">
+              <span class="text-theme-accent font-semibold block">Highlighted Specialty:</span>
+              <span id="hud-store-desc" class="text-theme-muted">Custom Luthier & Pro Setup Center</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Section 5: Shows & Live Performers -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-8">
+      
+      <!-- Performers Gallery: Left/Top -->
+      <div id="performers" class="lg:col-span-6 space-y-6 scroll-mt-24">
+        <div>
+          <span class="text-xs text-theme-accent font-bold uppercase tracking-widest">Endorsed Artists</span>
+          <h2 class="text-3xl font-extrabold tracking-tight">Performers Gallery</h2>
+          <p class="text-theme-muted text-sm mt-1">Our brand instruments played live on world tours. Hover to view artist gear.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <!-- Performer 1 -->
+          <div class="bg-theme-card rounded-2xl p-3 border border-theme text-center group hover:scale-[1.03] transition-all">
+            <div class="relative w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-red-500 mb-3 shadow-lg">
+              <img src="https://placehold.co/150x150/1c130d/f59e0b?text=Wyndon" alt="Wyndon" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-bold transition-opacity">
+                Lead Rock
+              </div>
+            </div>
+            <h4 class="text-xs font-bold">Wyndon</h4>
+            <span class="text-[9px] text-theme-muted block mt-1">Electric Guitar Rocker</span>
+          </div>
+
+          <!-- Performer 2 -->
+          <div class="bg-theme-card rounded-2xl p-3 border border-theme text-center group hover:scale-[1.03] transition-all">
+            <div class="relative w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-amber-500 mb-3 shadow-lg">
+              <img src="https://placehold.co/150x150/1c130d/f59e0b?text=Amadeus" alt="Amadeus" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-bold transition-opacity">
+                Classical Synth
+              </div>
+            </div>
+            <h4 class="text-xs font-bold">Marcus Vivaldi</h4>
+            <span class="text-[9px] text-theme-muted block mt-1">Piano Workstation</span>
+          </div>
+
+          <!-- Performer 3 -->
+          <div class="bg-theme-card rounded-2xl p-3 border border-theme text-center group hover:scale-[1.03] transition-all">
+            <div class="relative w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-red-500 mb-3 shadow-lg">
+              <img src="https://placehold.co/150x150/1c130d/f59e0b?text=Miles" alt="Miles" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-bold transition-opacity">
+                Jazz Brass
+              </div>
+            </div>
+            <h4 class="text-xs font-bold">Miles Davis Jr.</h4>
+            <span class="text-[9px] text-theme-muted block mt-1">Saxophone Soloist</span>
+          </div>
+
+          <!-- Performer 4 -->
+          <div class="bg-theme-card rounded-2xl p-3 border border-theme text-center group hover:scale-[1.03] transition-all">
+            <div class="relative w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-amber-500 mb-3 shadow-lg">
+              <img src="https://placehold.co/150x150/1c130d/f59e0b?text=Charly" alt="Charly" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-bold transition-opacity">
+                Beats Maker
+              </div>
+            </div>
+            <h4 class="text-xs font-bold">Charly Wattson</h4>
+            <span class="text-[9px] text-theme-muted block mt-1">Birch Drums Kit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shows Schedule: Right/Bottom -->
+      <div id="shows" class="lg:col-span-6 space-y-6 scroll-mt-24">
+        <div class="flex justify-between items-end">
+          <div>
+            <span class="text-xs text-theme-accent font-bold uppercase tracking-widest">Live Experience</span>
+            <h2 class="text-3xl font-extrabold tracking-tight">Shows Schedule</h2>
+          </div>
+          <span class="text-xs bg-red-600/10 text-red-500 px-3 py-1 rounded-full font-bold">Live Demos</span>
+        </div>
+
+        <!-- Schedule list matching the visual flow -->
+        <div class="space-y-4">
+          
+          <!-- Show 1 -->
+          <div class="bg-theme-card p-4 rounded-2xl border border-theme flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:bg-neutral-900/40 transition-colors">
+            <div class="flex gap-4 items-center">
+              <div class="px-3.5 py-2 bg-red-600 rounded-xl text-center text-white font-bold leading-none min-w-[55px]">
+                <span class="text-xs block uppercase">May</span>
+                <span class="text-lg font-heading">14</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-red-500 uppercase font-extrabold tracking-wider">Live Clinic at Main Store</span>
+                <h4 class="text-sm font-bold text-white">Upcoming Live Events: Rocking Start</h4>
+                <p class="text-xs text-theme-muted mt-0.5"><i class="fa-solid fa-clock mr-1"></i> 5:30 PM • Host: Leo Carter</p>
+              </div>
+            </div>
+            <button onclick="rsvpShow('Rocking Start')" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold rounded-lg border border-theme transition-all">
+              RSVP Ticket
+            </button>
+          </div>
+
+          <!-- Show 2 -->
+          <div class="bg-theme-card p-4 rounded-2xl border border-theme flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:bg-neutral-900/40 transition-colors">
+            <div class="flex gap-4 items-center">
+              <div class="px-3.5 py-2 bg-amber-600 rounded-xl text-center text-white font-bold leading-none min-w-[55px]">
+                <span class="text-xs block uppercase">June</span>
+                <span class="text-lg font-heading">07</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-amber-500 uppercase font-extrabold tracking-wider">Midi Keyboard Workshops</span>
+                <h4 class="text-sm font-bold text-white">Upcoming Live Events: Synth Demos</h4>
+                <p class="text-xs text-theme-muted mt-0.5"><i class="fa-solid fa-clock mr-1"></i> 7:00 PM • Host: Marcus Vivaldi</p>
+              </div>
+            </div>
+            <button onclick="rsvpShow('Synth Demos')" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold rounded-lg border border-theme transition-all">
+              RSVP Ticket
+            </button>
+          </div>
+
+          <!-- Show 3 -->
+          <div class="bg-theme-card p-4 rounded-2xl border border-theme flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:bg-neutral-900/40 transition-colors">
+            <div class="flex gap-4 items-center">
+              <div class="px-3.5 py-2 bg-red-600 rounded-xl text-center text-white font-bold leading-none min-w-[55px]">
+                <span class="text-xs block uppercase">Nov</span>
+                <span class="text-lg font-heading">11</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-red-500 uppercase font-extrabold tracking-wider">Guitar Maintenance Masterclass</span>
+                <h4 class="text-sm font-bold text-white">Upcoming Live Events: Luthier Clinics</h4>
+                <p class="text-xs text-theme-muted mt-0.5"><i class="fa-solid fa-clock mr-1"></i> 7:00 PM • Host: Wyndon L.</p>
+              </div>
+            </div>
+            <button onclick="rsvpShow('Luthier Clinics')" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-xs font-bold rounded-lg border border-theme transition-all">
+              RSVP Ticket
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dynamic custom Detail Modal container -->
+  <div id="details-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden animate-fade-in">
+    <div class="bg-neutral-900 border border-neutral-800 text-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="p-6 border-b border-neutral-800 flex justify-between items-center bg-black/40">
+        <div>
+          <span id="modal-tag" class="text-[10px] text-red-500 uppercase font-extrabold tracking-widest">CURATED RECOMMENDATION</span>
+          <h3 id="modal-title" class="text-xl font-heading font-bold text-white">Instrument Details</h3>
+        </div>
+        <button onclick="closeDetailsModal()" class="text-neutral-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div class="p-6 space-y-4">
+        <p id="modal-desc" class="text-sm text-neutral-300">Detailed description placeholder.</p>
+        
+        <div class="bg-neutral-950 p-4 rounded-xl border border-neutral-800">
+          <span class="text-xs text-amber-500 font-bold uppercase block mb-2">Technical Specifications</span>
+          <ul id="modal-specs" class="text-xs text-neutral-400 space-y-1.5 list-disc pl-4">
+            <li>Precision built tone hardware</li>
+            <li>Custom handpicked materials</li>
+          </ul>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <div>
+            <span class="text-xs text-neutral-500 uppercase block">Estimated Retail Price</span>
+            <span id="modal-price" class="text-xl font-bold font-heading text-white">$1,299.00</span>
+          </div>
+          <button onclick="addInstrumentToCart()" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs transition-all flex items-center gap-2">
+            <i class="fa-solid fa-cart-shopping"></i> Purchase Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Notification Banner (Replaces standard alerts) -->
+  <div id="toast-banner" class="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-neutral-900 border border-neutral-800 rounded-xl p-4 shadow-2xl flex items-center justify-between text-white hidden transform translate-y-10 transition-all duration-300">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider" id="toast-header">System Notification</p>
+        <p class="text-xs text-theme-muted mt-0.5" id="toast-body">Message contents go here.</p>
+      </div>
+    </div>
+    <button onclick="dismissToast()" class="text-neutral-400 hover:text-white">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- Footer (Section 7) -->
+  <footer class="bg-neutral-950 text-white border-t border-neutral-900 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-neutral-900 pb-12">
+        
+        <!-- Left Side -->
+        <div class="md:col-span-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-red-600 flex items-center justify-center font-extrabold text-white text-sm">
+              R
+            </div>
+            <span class="text-md font-bold font-heading">Rockin' Instruments</span>
+          </div>
+          <p class="text-xs text-neutral-500">
+            © 2026 Rockin’ Instruments. Built and curated dynamically to translate soundscapes globally. Crafted for all level performers.
+          </p>
+        </div>
+
+        <!-- Center Section -->
+        <div class="md:col-span-5 flex justify-center flex-wrap gap-x-6 gap-y-3 text-xs text-neutral-400">
+          <a href="#home" class="hover:text-white transition-colors">Home</a>
+          <a href="#suggestions" class="hover:text-white transition-colors">Suggestions</a>
+          <a href="#news" class="hover:text-white transition-colors">News</a>
+          <a href="#stores" class="hover:text-white transition-colors">Stores</a>
+          <a href="#shows" class="hover:text-white transition-colors">Shows</a>
+          <a href="#performers" class="hover:text-white transition-colors">Performers</a>
+        </div>
+
+        <!-- Right Side -->
+        <div class="md:col-span-3 flex justify-end gap-4 text-lg">
+          <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center hover:bg-red-600 transition-colors">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center hover:bg-red-600 transition-colors">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center hover:bg-red-600 transition-colors">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+        </div>
+
+      </div>
+      
+      <div class="flex flex-col sm:flex-row justify-between text-[11px] text-neutral-600 mt-6">
+        <span>Designed specifically according to wireframe layouts.</span>
+        <span>Developer: Wyndon Langford Aliwarga</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

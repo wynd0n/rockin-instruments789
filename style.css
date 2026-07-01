@@ -1,0 +1,128 @@
+/* Global Variables with Rock theme as default */
+:root {
+  --primary: #EF4444;       /* Dynamic Red */
+  --primary-hover: #DC2626;
+  --accent: #F59E0B;        /* Dynamic Gold */
+  --bg-main: #0B0B0F;       /* Black/Dark Grey */
+  --bg-card: #18181F;
+  --text-main: #FFFFFF;     /* White */
+  --text-muted: #9CA3AF;
+  --font-heading: 'Russo One', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --border-color: #374151;
+  --grid-dot-color: rgba(239, 68, 68, 0.07);
+}
+
+/* Pop Theme - Energetic, High-Contrast Light Mode */
+.theme-pop {
+  --primary: #EC4899;       /* Vibrant Pink-Red */
+  --primary-hover: #DB2777;
+  --accent: #F59E0B;        /* Bright Pop Gold */
+  --bg-main: #F8FAFC;       /* Off-White */
+  --bg-card: #FFFFFF;       /* Pure White Card */
+  --text-main: #0F172A;     /* Slate Dark Text */
+  --text-muted: #475569;
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --border-color: #E2E8F0;
+  --grid-dot-color: rgba(236, 72, 153, 0.08);
+}
+
+/* Jazz Theme - Warm, Moody Dark Mode */
+.theme-jazz {
+  --primary: #991B1B;       /* Deep Jazz Red Wine */
+  --primary-hover: #7F1D1D;
+  --accent: #D97706;        /* Brass Gold */
+  --bg-main: #1C130D;       /* Smoky Dark Brown */
+  --bg-card: #2B1E16;       /* Warm Card BG */
+  --text-main: #FDF8F5;     /* Soft Ivory Text */
+  --text-muted: #A38C7A;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lora', serif;
+  --border-color: #4A3525;
+  --grid-dot-color: rgba(217, 119, 6, 0.08);
+}
+
+/* Classical Theme - Royal, Pristine Ivory/Mahogany */
+.theme-classical {
+  --primary: #7F1D1D;       /* Royal Crimson */
+  --primary-hover: #5B1212;
+  --accent: #B45309;        /* Polished Gold */
+  --bg-main: #FAF8F5;       /* Vintage Ivory */
+  --bg-card: #FFFFFF;
+  --text-main: #1C1917;     /* Warm Charcoal */
+  --text-muted: #6B6661;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Lora', serif;
+  --border-color: #E7E5E4;
+  --grid-dot-color: rgba(180, 83, 9, 0.06);
+}
+
+/* Apply custom theme attributes smoothly */
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  background-image: radial-gradient(var(--grid-dot-color) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+
+/* Style Helpers */
+.bg-theme-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.border-theme {
+  border-color: var(--border-color);
+  transition: border-color 0.4s ease;
+}
+
+.btn-theme-primary {
+  background-color: var(--primary);
+  color: #FFFFFF !important;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-theme-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.text-theme-accent {
+  color: var(--accent);
+  transition: color 0.3s ease;
+}
+
+.text-theme-muted {
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+/* Hero SVG Animation Effects */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+.pulse-layer {
+  animation: pulse-ring 4s infinite ease-in-out;
+}
